@@ -37,7 +37,9 @@ function mapByDescription(description, currentCategory) {
   // --- Tấm bìa carton ---
   if (
     containsAny(desc, ["tấm bìa", "tấm giấy", "tấm"]) &&
-    !desc.includes("phôi")
+    ["Giấy cuộn Carton lớp sóng", "Giấy cuộn Carton lớp mặt"].includes(
+      currentCategory
+    )
   ) {
     return "Tấm bìa carton";
   }
@@ -105,7 +107,7 @@ function mapByDescription(description, currentCategory) {
   }
 
   // --- Giữ nguyên nếu không match rule mới ---
-  return currentCategory || "Khác";
+  return currentCategory || "N/A";
 }
 
 module.exports = mapByDescription;

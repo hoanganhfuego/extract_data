@@ -30,19 +30,11 @@ function mapByDescription(description, currentCategory) {
   }
 
   // --- Giấy Tissue ---
-  if (containsAny(desc, ["tissue"]) && currentCategory !== "Giấy Tissue") {
+  if (containsAny(desc, ["Giấy tissue"]) && currentCategory !== "Giấy Tissue") {
     return "Giấy Tissue";
   }
 
-  // --- Tấm bìa carton ---
-  if (
-    containsAny(desc, ["tấm bìa", "tấm giấy", "tấm"]) &&
-    ["Giấy cuộn Carton lớp sóng", "Giấy cuộn Carton lớp mặt"].includes(
-      currentCategory
-    )
-  ) {
-    return "Tấm bìa carton";
-  }
+
 
   // --- Giấy cuộn Carton lớp sóng: sửa lại nếu mô tả thuộc lớp sóng mà category đang là lớp mặt ---
   if (
@@ -80,6 +72,25 @@ function mapByDescription(description, currentCategory) {
   ) {
     return "Giấy cuộn Carton lớp mặt";
   }
+
+    // --- Tấm bìa carton ---
+    if (
+      containsAny(desc, ["tấm bìa", "tấm giấy"]) &&
+      ["Giấy cuộn Carton lớp sóng", "Giấy cuộn Carton lớp mặt"].includes(
+        currentCategory
+      ) && !containsAny(desc, ["phôi"])
+    ) {
+      return "Tấm bìa carton";
+    }
+    if (
+      containsAny(desc, ["tấm"]) &&
+      ["Giấy cuộn Carton lớp sóng"].includes(
+        currentCategory
+      ) && !containsAny(desc, ["phôi"])
+    ) {
+      return "Tấm bìa carton";
+    }
+
 
   // --- Nhóm "Khác" cho các trường hợp đặc biệt ---
   if (

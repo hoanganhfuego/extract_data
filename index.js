@@ -173,13 +173,10 @@ function classifyProducts(data) {
     
     // Step 2: Review and adjust by description
     if (description) {
-        logger.info(`description: ${description}`);
-        logger.info(`category: ${category}`);
       category = mapByDescription(description, category);
       
       if (category !== initialCategory) {
         stats.changedByDescription++;
-        logger.change(rowNum, initialCategory, category, 'Description-based adjustment');
       }
     }
     

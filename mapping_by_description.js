@@ -10,7 +10,7 @@ function normalize(str) {
 }
 
 function isValidLopString(str) {
-  const regex = /^\d+\s+lớp$/; // n lớp (n is numberic)
+  const regex = /\d+\s*lớp/; // n lớp (n is numberic)
   return regex.test(str);
 }
 
@@ -41,7 +41,7 @@ function mapByDescription(description, currentCategory) {
 
   // --- Giấy Carton TP + bán TP ---
   if (
-    containsAny(desc, [
+    (containsAny(desc, [
       "Tấm carton",
       "Bìa giấy",
       "bìa carton",
@@ -65,12 +65,12 @@ function mapByDescription(description, currentCategory) {
       "bìa lót",
       "Tấm chèn carton",
       "Tấm nắp đậy",
-    ]) &&
+    ]) ||
+      isValidLopString(desc)) &&
     ["Giấy cuộn Carton lớp sóng", "Giấy cuộn Carton lớp mặt"].includes(
       currentCategory
     ) &&
-    !containsAny(desc, ["cuộn"]) &&
-    isValidLopString(desc)
+    !containsAny(desc, ["cuộn"])
   ) {
     return "Giấy Carton TP + bán TP";
   }

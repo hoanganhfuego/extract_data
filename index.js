@@ -156,7 +156,17 @@ function classifyProducts(data) {
     total: data.length,
     classified: 0,
     changedByDescription: 0,
-    unclassified: 0
+    unclassified: 0,
+    // Track categories defined in mapping_by_description.js
+    categories: {
+      'Giấy in, viết': 0,
+      'Giấy Tissue': 0,
+      'Giấy Carton TP + bán TP': 0,
+      'Giấy cuộn Carton lớp sóng': 0,
+      'Giấy cuộn Carton lớp mặt': 0,
+      'Khác': 0,
+      'Giấy vàng mã': 0
+    }
   };
   
   logger.info('Starting product classification...');
@@ -180,11 +190,9 @@ function classifyProducts(data) {
       }
     }
     
-    // Update statistics
-    if (category === 'Khác') {
-      stats.unclassified++;
-    } else {
-      stats.classified++;
+    // Track category counts
+    if (stats.categories.hasOwnProperty(category)) {
+      stats.categories[category]++;
     }
     
     // Add classification to row
@@ -201,6 +209,13 @@ function classifyProducts(data) {
   logger.info(`  Classified: ${stats.classified}`);
   logger.info(`  Changed by description: ${stats.changedByDescription}`);
   logger.info(`  Unclassified (Khác): ${stats.unclassified}`);
+  logger.info('─────────────────────────────────────');
+  logger.info('Category Breakdown (from mapping_by_description.js):');
+  Object.entries(stats.categories).forEach(([category, count]) => {
+    if (count > 0) {
+      logger.info(`  ${category}: ${count}`);
+    }
+  });
   logger.info('─────────────────────────────────────');
   
   return classifiedData;

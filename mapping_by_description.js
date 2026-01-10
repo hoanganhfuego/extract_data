@@ -4,8 +4,6 @@
 function normalize(str) {
   return String(str || "")
     .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
     .trim();
 }
 

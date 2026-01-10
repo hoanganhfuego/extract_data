@@ -34,6 +34,42 @@ function mapByDescription(description, currentCategory) {
     return "Giấy Tissue";
   }
 
+    // --- Giấy Carton TP + bán TP ---
+    if (
+      containsAny(desc, [
+        "Bìa giấy",
+        "bìa carton",
+        "giấy độn",
+        "Tấm lót",
+        "Tấmlót",
+        "Tấm  lót",
+        "tấm bìa",
+        "Tấm giấy",
+        "giấy gói",
+        "vách ngăn",
+        "chipboard",
+        "Giấy lót",
+        "Bìa cứng",
+        "Giấy bìa cứng ",
+        "Giấy tấm",
+        "Tấm ngăn",
+        "Bọc",
+        "Giấy đóng gói ",
+        "Tấm chèn",
+        "bìa lót",
+        "Tấm chèn carton",
+        "Tấm nắp đậy",
+        "3 lớp",
+        "2 lớp",
+      ]) &&
+      ["Giấy cuộn Carton lớp sóng", "Giấy cuộn Carton lớp mặt"].includes(
+        currentCategory
+      ) &&
+      !containsAny(desc, ["cuộn"])
+    ) {
+      return "Giấy Carton TP + bán TP";
+    }
+
   // --- Giấy cuộn Carton lớp sóng: sửa lại nếu mô tả thuộc lớp sóng mà category đang là lớp mặt ---
   if (
     containsAny(desc, ["lớp sóng", "medium", "corrugated"]) &&
@@ -68,42 +104,6 @@ function mapByDescription(description, currentCategory) {
     //
   ) {
     return "Giấy cuộn Carton lớp mặt";
-  }
-
-  // --- Giấy Carton TP + bán TP ---
-  if (
-    containsAny(desc, [
-      "Bìa giấy",
-      "bìa carton",
-      "giấy độn",
-      "Tấm lót",
-      "Tấmlót",
-      "Tấm  lót",
-      "tấm bìa",
-      "Tấm giấy",
-      "giấy gói",
-      "vách ngăn",
-      "chipboard",
-      "Giấy lót",
-      "Bìa cứng",
-      "Giấy bìa cứng ",
-      "Giấy tấm",
-      "Tấm ngăn",
-      "Bọc",
-      "Giấy đóng gói ",
-      "Tấm chèn",
-      "bìa lót",
-      "Tấm chèn carton",
-      "Tấm nắp đậy",
-      "3 lớp",
-      "2 lớp",
-    ]) &&
-    ["Giấy cuộn Carton lớp sóng", "Giấy cuộn Carton lớp mặt"].includes(
-      currentCategory
-    ) &&
-    !containsAny(desc, ["cuộn"])
-  ) {
-    return "Giấy Carton TP + bán TP";
   }
 
   // --- Nhóm "Khác" cho các trường hợp đặc biệt ---
